@@ -1,13 +1,15 @@
 import { AppLayout } from "@/components/layout";
+import { lazy, Suspense } from "react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import HomePage from "@/pages/HomePage";
 import { createBrowserRouter } from "react-router";
 import { navbarRoutes } from "./routes";
 
-import ReportsPage from "@/pages/ReportsPage";
-import SettingsPage from "@/pages/SettingsPage";
+const ReportsPage = lazy(() => import("@/pages/ReportsPage"));
+const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
 import ErrorFallback from "@/components/ErrorFallback";
 import NotFound from "@/pages/NotFound";
-import TrendsPage from "@/pages/DevicesPage";
+const TrendsPage = lazy(() => import("@/pages/DevicesPage"));
 
 export const routes = createBrowserRouter([
   {
@@ -20,15 +22,27 @@ export const routes = createBrowserRouter([
       },
       {
         path: navbarRoutes[1].href, // "/trends"
-        element: <TrendsPage />,
+        element: (
+          <Suspense fallback={<LoadingSpinner heightClass="h-24" />}>
+            <TrendsPage />
+          </Suspense>
+        ),
       },
       {
         path: navbarRoutes[2].href, // "/reports"
-        element: <ReportsPage />,
+        element: (
+          <Suspense fallback={<LoadingSpinner heightClass="h-24" />}>
+            <ReportsPage />
+          </Suspense>
+        ),
       },
       {
         path: navbarRoutes[3].href, // "/settings"
-        element: <SettingsPage />,
+        element: (
+          <Suspense fallback={<LoadingSpinner heightClass="h-24" />}>
+            <SettingsPage />
+          </Suspense>
+        ),
       },
       {
         path: "*",

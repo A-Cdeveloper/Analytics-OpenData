@@ -1,5 +1,9 @@
+import { lazy, Suspense } from "react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import DevicesData from "@/features/trends/components/DevicesData";
-import GrowthRateTable from "@/features/trends/components/GrowthRateTable";
+const GrowthRateTable = lazy(
+  () => import("@/features/trends/components/GrowthRateTable")
+);
 
 const TrendsPage = () => {
   return (
@@ -8,10 +12,12 @@ const TrendsPage = () => {
       <DevicesData />
 
       <div className="mt-8">
-        <GrowthRateTable
-          title="Device Growth Rate Analysis"
-          description="Growth rates for devices over 5-year periods (%)"
-        />
+        <Suspense fallback={<LoadingSpinner />}>
+          <GrowthRateTable
+            title="Device Growth Rate Analysis"
+            description="Growth rates for devices over 5-year periods (%)"
+          />
+        </Suspense>
       </div>
     </>
   );
